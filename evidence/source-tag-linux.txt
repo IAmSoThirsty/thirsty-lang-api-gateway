@@ -1,0 +1,46 @@
+Run profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Product checks:
+PASS PROD.GATEWAY.CLI
+PASS PROD.GATEWAY.PRECEDENCE
+PASS PROD.GATEWAY.AUTH
+PASS PROD.GATEWAY.BALANCE
+PASS PROD.GATEWAY.CIRCUIT-CACHE
+PASS PROD.GATEWAY.RATE
+PASS PROD.GATEWAY.SATURATION
+PASS PROD.GATEWAY.NO-REDIRECT
+PASS PROD.GATEWAY.POST-NO-RETRY
+PASS PROD.GATEWAY.VALIDATION
+PASS PROD.GATEWAY.TARL-REFUSAL
+PASS PROD.GATEWAY.LAUNCH
+12/12 passed
+
+Two real loopback HTTP upstreams, one gateway listener, and a controlled no-follow sentinel.
+The saturation test held a real upstream call while a second client was refused without dispatch.
+
+Selected frozen C1 cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Reviewed source and fixture SHA-256:
+39e131de6d5ecf43c7ef289e15d8ecdd370f5980b47cec21e384dae9130d70bb  fixtures/local-grants.sample.json
+be8c109687cae937a7d78af10a4eb6d6a00b1e08799730c7d00cf8a4bf3d3638  fixtures/report.json
+fd752c628ee071d25216ce41ee9e9801b5d308ce6e346fedf25672b17ce372c9  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_gateway/__init__.py
+2b46b1f00139d94424d74ccf50df6f4ffaab38a1abf79109a1c6a05ad42a91a2  src/tl_gateway/cli.py
+8f97b568bc965f4eab4e8a702ee79b736af46c7bcef98e239779ba36985588c1  src/tl_gateway/fixture.py
+7f784fd4a9de3e09cf2518f06d0c87a9861f22de30dbebcf2fbbe155b442a65d  src/tl_gateway/gateway.py
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_gateway/routes.tarl
+5f4c7c0138473ea86977271a8a308bc327c4a93cd50f27f16a7d945838c607ab  src/tl_gateway/routes.thirsty
+88d7267ab065098af8886efac4045ab00b2b154aabe9d044d10547a1b542d769  src/tl_gateway/runtime.py
+3d6e31faf1cdb30504ba3e550d06b3edbf77e826613df31ff972dc5d8081dee3  tests/verify.py
+
+Scope: owned Linux loopback fixtures; no external endpoints, discovery or probing.
+Live Auth Provider, shared Caching Layer, telemetry collector, fleet rate sharing and connection reuse were not verified.

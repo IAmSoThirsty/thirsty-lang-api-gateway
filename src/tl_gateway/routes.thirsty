@@ -1,0 +1,34 @@
+module api_gateway: governed
+import "thirst::json" as json
+
+glass refusal(status, reason) {
+    return {"action":"deny","status":status,"reason":reason}
+}
+
+glass route(req) {
+    thirsty (req.version != "v1" and req.version != "v2") { return refusal(404,"version_unknown") }
+    thirsty (req.group == "catalog") {
+        thirsty (req.method != "GET") { return refusal(405,"method_not_allowed") }
+        thirsty (req.depth == 3 and req.leaf == "status") {
+            return {"action":"catalog_status","view":req.version}
+        }
+        thirsty (req.depth == 2) { return {"action":"catalog_list","view":req.version} }
+        thirsty (req.depth == 3) { return {"action":"catalog_item","view":req.version} }
+        return refusal(404,"route_unknown")
+    }
+    thirsty (req.group == "report" and req.depth == 2 and req.version == "v1") {
+        thirsty (req.method != "POST") { return refusal(405,"method_not_allowed") }
+        thirsty (req.role == "anonymous") { return refusal(401,"credential_required") }
+        thirsty (req.role != "editor") { return refusal(403,"report_grant_required") }
+        thirsty (not req.body_shape or req.qty < 1 or req.qty > 1000
+                 or length(req.report) < 1 or length(req.report) > 64) {
+            return refusal(422,"invalid_report")
+        }
+        return {"action":"post_report","view":"v1","upstream_body":{"label":req.report,"units":req.qty}}
+    }
+    return refusal(404,"route_unknown")
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(route(json.parse(wire)))

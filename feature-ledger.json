@@ -1,0 +1,580 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Native request routing",
+    "contract": "Native Thirsty-Lang selects exact and prefix routes, and only fixed-capability HTTP calls may follow.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.PRECEDENCE",
+        "expected": "Catalog status uses the exact fixture upstream and item fallback uses the item route.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GATEWAY.TARL-REFUSAL",
+        "expected": "A denied real guest produces no upstream action.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Bounded rate limits and admission",
+    "contract": "Loopback handlers enforce rate windows and bounded threads before backend dispatch.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.RATE",
+        "expected": "Same role and route receives 429 before a second side effect until window expiry.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GATEWAY.SATURATION",
+        "expected": "A real held backend request saturates configured capacity; a second client receives bounded 503.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Auth and runtime authorization",
+    "contract": "Typed local fixture bearer grants are mapped to roles; native authority gates report dispatch.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.AUTH",
+        "expected": "Anonymous, reader, bad credential and invalid reports never hit either backend.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GATEWAY.LAUNCH",
+        "expected": "Nonprivate/link token files and identical backend ports are refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Load balancing and read failover",
+    "contract": "A fixed pair of real loopback services receive round-robin reads; failed read can fall over but a report POST never retries.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.BALANCE",
+        "expected": "Two different services answer successive requests; read failure reaches only the next approved service.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GATEWAY.POST-NO-RETRY",
+        "expected": "A failed report yields an unknown outcome without retry or secondary dispatch.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Bounded response caching",
+    "contract": "Only validated read results are cached, with distinct fresh and stale bounds and no cached report mutations.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.CIRCUIT-CACHE",
+        "expected": "A real fresh hit avoids a backend call, stale content is served after failure and exhausted stale entries cannot be served.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Request/response transformation",
+    "contract": "Native report validation transforms request fields and the host emits version-specific safe projections.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.CLI",
+        "expected": "The installed reference passes a public read and a real report through its executable entrypoint.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GATEWAY.AUTH",
+        "expected": "A fixture sees transformed report fields; its call carries no inbound authorization header.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GATEWAY.VALIDATION",
+        "expected": "Invalid framing/data/path never reaches a backend.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Circuit breaker",
+    "contract": "Per-backend permitted calls track consecutive failures and allow one demand-based probe after cooldown.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.CIRCUIT-CACHE",
+        "expected": "Outage opens the circuit, subsequent requests avoid dispatch, controlled half-open recovery closes it.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.GATEWAY.NO-REDIRECT",
+        "expected": "A fixture redirect is not followed, even when the controlled sentinel is on loopback.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "API version selection",
+    "contract": "v1/v2 produce separately defined envelopes; unknown API versions are refused natively.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.PRECEDENCE",
+        "expected": "v1 and v2 views are distinct and unknown version gives not found without dispatch.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Auth Provider integration",
+    "contract": "No live Auth Provider/OAuth/JWT adapter exercised; local opaque fixture role mapping is not protocol parity.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.AUTH-PROVIDER-GATE",
+        "expected": "Require approved local identity integration and real issuance, expiration and denied-role cases.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-live-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Caching Layer integration",
+    "contract": "No shared Caching Layer service used; the bounded in-process read cache is a separate implementation.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.SHARED-CACHE-GATE",
+        "expected": "Require shared-cache expiry, tenant isolation and outage behavior before claim.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-live-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-APIGATEWAY-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-api-gateway",
+    "owner": "Thirsty",
+    "title": "Observability, fleet limits, and connection-pool integration",
+    "contract": "Local receipt history and bounded worker admission are implemented; no telemetry collector or HTTP connection reuse claimed.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "2e7bb429a8007c48665fdd3a9daf9208caed9e93",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.GATEWAY.FLEET-GATE",
+        "expected": "Require collector, pooled transport, and multi-instance rate testing before claim.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "named-live-integration",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]
